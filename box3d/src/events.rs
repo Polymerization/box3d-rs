@@ -118,6 +118,11 @@ impl BodyId {
         unsafe { sys::b3Body_GetLocalPointVelocity(self.raw, local_point.into()) }.into()
     }
 
+    pub fn world_point_velocity(self, world_point: Vec3) -> Vec3 {
+        assert!(self.is_valid(), "invalid Box3D body handle");
+        unsafe { sys::b3Body_GetWorldPointVelocity(self.raw, world_point.into()) }.into()
+    }
+
     pub fn set_linear_velocity(self, velocity: Vec3) {
         assert!(self.is_valid());
         unsafe { sys::b3Body_SetLinearVelocity(self.raw, velocity.into()) };
